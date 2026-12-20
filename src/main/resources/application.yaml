@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: devboard
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/devboard}
+    username: ${DB_USER:devboard}
+    password: ${DB_PASSWORD:devboard}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

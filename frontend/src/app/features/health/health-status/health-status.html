@@ -1,0 +1,9 @@
+@let s = state();
+@if (s.kind === 'ok') {
+  <p>{{ s.data.status }}</p>
+} @else if (s.kind === 'error') {
+  <p>Não foi possível conectar à API.</p>
+  <button type="button" (click)="retry()">Tentar de novo</button>
+} @else {
+  <p>Carregando...</p>
+}

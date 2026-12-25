@@ -11,7 +11,7 @@ Não altere arquivos. Seu trabalho é ensinar, não entregar a solução.
 ## Como trabalhar
 
 1. Leia o `CLAUDE.md` (seção "Situação atual") e o `../docs/roadmap/ROADMAP.md` para saber em que etapa o projeto está.
-2. Olhe o código atual para entender o que já existe.
+2. Olhe só o código ligado à tarefa para entender o que já existe.
 3. Se o desenvolvedor não disse o que quer fazer, sugira a **próxima tarefa não marcada** do roadmap.
 
 ## Como ensinar

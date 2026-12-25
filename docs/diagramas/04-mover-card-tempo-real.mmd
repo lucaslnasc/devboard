@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor U1 as Usuário A
+    participant A1 as Angular (A)
+    participant S as Spring Boot
+    participant DB as PostgreSQL
+    participant B as Broker STOMP
+    participant A2 as Angular (B)
+    actor U2 as Usuário B
+
+    Note over A1,A2: Os dois estão inscritos em /topic/boards/42
+
+    U1->>A1: Solta o card entre "X" (pos a0) e "Y" (pos a1)
+    A1->>A1: Atualização otimista na tela<br/>calcula nova posição = a0V
+    A1->>S: PATCH /api/cards/7/move<br/>{columnId: 3, position: "a0V", version: 5}
+    S->>S: Valida JWT e papel (EDITOR ou OWNER)
+    alt Sem permissão
+        S-->>A1: 403 Forbidden
+        A1->>A1: Desfaz movimento e mostra aviso
+    else Versão desatualizada (outro usuário mexeu antes)
+        S-->>A1: 409 Conflict
+        A1->>S: Recarrega o quadro
+    else OK
+        S->>DB: UPDATE card (coluna, posição, version+1)
+        S->>DB: INSERT activity "A moveu card 7 para Doing"
+        S-->>A1: 200 OK (card atualizado)
+        S->>B: Publica CARD_MOVED
+        B-->>A1: Evento (ignorado: foi ele quem fez)
+        B-->>A2: Evento CARD_MOVED
+        A2->>A2: Atualiza o Signal do quadro
+        A2-->>U2: Card aparece na nova coluna
+    end

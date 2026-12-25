@@ -1,0 +1,35 @@
+flowchart TD
+    A([Acessa o DevBoard]) --> B{Está logado?}
+    B -- Não --> C[Tela de login]
+    C --> D[Entrar com GitHub]
+    D --> E[Lista de quadros]
+    B -- Sim --> E
+
+    E --> F{O que fazer?}
+    F -- Criar quadro --> G[Novo quadro<br/>usuário vira OWNER]
+    F -- Abrir quadro --> H
+    F -- Aceitar convite --> I[Entra como<br/>EDITOR ou VIEWER]
+    G --> H
+    I --> H
+
+    H[Quadro aberto<br/>conecta no WebSocket] --> J{Ação no quadro}
+
+    J -- "Criar / renomear / mover coluna" --> K[Gerenciar colunas]
+    J -- "Criar card" --> L[Novo card na coluna]
+    J -- "Arrastar card" --> M[Mover card<br/>drag & drop]
+    J -- "Abrir card" --> N[Detalhe do card]
+    J -- "Configurações" --> O[Membros e papéis<br/>só OWNER]
+
+    N --> N1[Editar título e descrição]
+    N --> N2["Comentar e mencionar @usuario"]
+    N --> N3[Anexar arquivo]
+    N --> N4[Ver histórico de atividades]
+
+    O --> O1[Convidar por e-mail]
+    O --> O2[Alterar papel]
+    O --> O3[Remover membro]
+
+    K & L & M & N1 & N2 & N3 --> P[Salva no backend]
+    P --> Q[Registra no audit log]
+    Q --> R[Transmite evento para<br/>todos conectados no quadro]
+    R --> H

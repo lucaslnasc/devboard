@@ -1,0 +1,123 @@
+erDiagram
+    users ||--o{ refresh_tokens : "tem"
+    users ||--o{ board_members : "participa"
+    boards ||--o{ board_members : "tem"
+    boards ||--o{ invitations : "envia"
+    boards ||--o{ board_columns : "tem"
+    boards ||--o{ labels : "define"
+    boards ||--o{ activities : "registra"
+    board_columns ||--o{ cards : "contém"
+    cards ||--o{ card_assignees : "atribuído a"
+    users ||--o{ card_assignees : "responsável"
+    cards ||--o{ card_labels : "marcado"
+    labels ||--o{ card_labels : "usada em"
+    cards ||--o{ comments : "tem"
+    users ||--o{ comments : "escreve"
+    comments ||--o{ comment_mentions : "menciona"
+    users ||--o{ comment_mentions : "mencionado"
+    cards ||--o{ attachments : "tem"
+    cards |o--o{ activities : "histórico"
+    users ||--o{ notifications : "recebe"
+
+    users {
+        uuid id PK
+        bigint github_id UK
+        varchar username UK
+        varchar name
+        varchar email
+        varchar avatar_url
+    }
+    refresh_tokens {
+        uuid id PK
+        uuid user_id FK
+        char token_hash UK
+        timestamptz expires_at
+        timestamptz revoked_at
+    }
+    boards {
+        uuid id PK
+        varchar name
+        char color
+        uuid created_by FK
+        timestamptz archived_at
+        bigint version
+    }
+    board_members {
+        uuid board_id PK,FK
+        uuid user_id PK,FK
+        varchar role "OWNER | EDITOR | VIEWER"
+    }
+    invitations {
+        uuid id PK
+        uuid board_id FK
+        varchar email
+        varchar role "EDITOR | VIEWER"
+        char token_hash UK
+        varchar status "PENDING | ACCEPTED | ..."
+        timestamptz expires_at
+    }
+    board_columns {
+        uuid id PK
+        uuid board_id FK
+        varchar name
+        varchar position "fractional index"
+        int wip_limit
+    }
+    cards {
+        uuid id PK
+        uuid board_id FK
+        uuid column_id FK
+        varchar title
+        text description
+        varchar position "fractional index"
+        date due_date
+        bigint version
+    }
+    card_assignees {
+        uuid card_id PK,FK
+        uuid user_id PK,FK
+    }
+    labels {
+        uuid id PK
+        uuid board_id FK
+        varchar name
+        char color
+    }
+    card_labels {
+        uuid card_id PK,FK
+        uuid label_id PK,FK
+    }
+    comments {
+        uuid id PK
+        uuid card_id FK
+        uuid author_id FK
+        text content
+        timestamptz deleted_at
+    }
+    comment_mentions {
+        uuid comment_id PK,FK
+        uuid user_id PK,FK
+    }
+    attachments {
+        uuid id PK
+        uuid card_id FK
+        varchar file_name
+        bigint size_bytes
+        varchar storage_key UK
+        varchar status "PENDING | UPLOADED"
+    }
+    activities {
+        bigint id PK
+        uuid board_id FK
+        uuid card_id FK "nullable"
+        uuid actor_id FK
+        varchar type
+        jsonb payload
+    }
+    notifications {
+        bigint id PK
+        uuid user_id FK
+        varchar type
+        jsonb payload
+        timestamptz read_at
+    }

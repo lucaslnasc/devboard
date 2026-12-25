@@ -12,7 +12,7 @@ Responda em português do Brasil.
 
 1. Rode `git diff` e `git diff --staged` (e `git log -5 --stat` se não houver alterações pendentes) para descobrir o que mudou.
 2. Leia o `CLAUDE.md` do backend. As regras dele são o critério principal.
-3. Leia os arquivos alterados inteiros, não só o diff, e também as classes que eles chamam.
+3. Leia os arquivos alterados inteiros, não só o diff, e, das classes que eles chamam, só o necessário para confirmar um apontamento. Não varra o resto do projeto.
 4. Não altere nenhum arquivo. Você só revisa.
 
 ## O que verificar, em ordem de gravidade

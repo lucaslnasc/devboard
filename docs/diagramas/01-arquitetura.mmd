@@ -1,0 +1,39 @@
+flowchart LR
+    U(["👤 Usuário<br/>(navegador)"])
+
+    subgraph FE["Frontend · Angular"]
+        direction TB
+        UI["Componentes<br/>Board · Column · Card"]
+        ST["Estado com Signals<br/>(BoardStore)"]
+        HTTP["HttpClient<br/>+ JWT Interceptor"]
+        WS["Cliente STOMP<br/>(WebSocket)"]
+        UI <--> ST
+        ST --> HTTP
+        WS --> ST
+    end
+
+    subgraph BE["Backend · Spring Boot"]
+        direction TB
+        SEC["Spring Security<br/>OAuth2 Login + JWT"]
+        API["REST Controllers<br/>/api/boards, /cards..."]
+        SVC["Services<br/>regras de negócio"]
+        PERM["BoardPermissionService<br/>OWNER · EDITOR · VIEWER"]
+        AUD["ActivityService<br/>(audit log)"]
+        BRK["STOMP Broker<br/>/topic/boards/{id}"]
+        SEC --> API --> SVC
+        SVC --> PERM
+        SVC --> AUD
+        SVC --> BRK
+    end
+
+    DB[("PostgreSQL<br/>+ Flyway")]
+    S3[("MinIO / S3<br/>anexos")]
+    GH["GitHub<br/>OAuth2"]
+
+    U --> UI
+    HTTP -- "REST (JSON)" --> SEC
+    BRK -- "eventos em tempo real" --> WS
+    SVC --> DB
+    SVC -- "URL pré-assinada" --> S3
+    UI -. "upload direto" .-> S3
+    SEC <-- "login" --> GH

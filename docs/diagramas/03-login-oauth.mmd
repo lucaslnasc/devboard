@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant A as Angular
+    participant S as Spring Boot
+    participant G as GitHub
+    participant DB as PostgreSQL
+
+    U->>A: Clica em "Entrar com GitHub"
+    A->>S: GET /oauth2/authorization/github
+    S->>G: Redireciona para tela de autorização
+    U->>G: Autoriza o app
+    G->>S: Callback com "code"
+    S->>G: Troca code por access token
+    G-->>S: Dados do perfil (id, nome, avatar, e-mail)
+    S->>DB: Busca usuário por githubId
+    alt Primeiro acesso
+        S->>DB: Cria usuário
+    end
+    S->>S: Gera JWT (access) + refresh token
+    S-->>A: Redireciona para /auth/callback com o token
+    A->>A: Guarda token e carrega /api/me
+    Note over A,S: Toda requisição seguinte leva<br/>Authorization: Bearer <JWT>

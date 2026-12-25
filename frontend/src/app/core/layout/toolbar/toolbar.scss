@@ -1,0 +1,9 @@
+mat-toolbar {
+  // Cores do tema (M3): contraste primary/on-primary já atende WCAG AA.
+  --mat-toolbar-container-background-color: var(--mat-sys-primary);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
+}
+
+.title {
+  font: var(--mat-sys-title-large);
+}

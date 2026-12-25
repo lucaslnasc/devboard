@@ -1,0 +1,19 @@
+flowchart TD
+    R([Requisição chega na API]) --> T{JWT válido?}
+    T -- Não --> E401[401 Unauthorized]
+    T -- Sim --> M{Usuário é membro<br/>do quadro?}
+    M -- Não --> E404["404 Not Found<br/>(não revela que o quadro existe)"]
+    M -- Sim --> P{Qual o papel?}
+
+    P -- VIEWER --> V{Ação é só leitura?}
+    V -- Sim --> OK([Executa])
+    V -- Não --> E403[403 Forbidden]
+
+    P -- EDITOR --> ED{Ação mexe em<br/>membros ou apaga o quadro?}
+    ED -- Não --> OK
+    ED -- Sim --> E403
+
+    P -- OWNER --> OK
+
+    OK --> L[Registra no audit log]
+    L --> W[Publica evento no WebSocket]

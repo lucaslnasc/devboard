@@ -1,0 +1,10 @@
+flowchart TD
+    C1[OWNER informa e-mail e papel] --> C2[Backend gera token único<br/>validade de 7 dias]
+    C2 --> C3[Salva Invitation<br/>status PENDING]
+    C3 --> C4[Envia e-mail com link /invite/token]
+    C4 --> C5[Convidado clica no link]
+    C5 --> C6{Token válido<br/>e não expirado?}
+    C6 -- Não --> C7[Mostra convite expirado]
+    C6 -- Sim --> C8[Login com GitHub<br/>se necessário]
+    C8 --> C9[Cria BoardMember<br/>com o papel definido]
+    C9 --> C10[Status ACCEPTED<br/>+ evento MEMBER_JOINED]

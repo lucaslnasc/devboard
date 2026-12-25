@@ -1,0 +1,26 @@
+gantt
+    title DevBoard: roadmap (~12 semanas, 10 a 15 h por semana)
+    dateFormat YYYY-MM-DD
+    axisFormat Sem %W
+    tickInterval 1week
+    weekday monday
+
+    section Base
+    0. Setup, CI e deploy vazio           :e0, 2027-01-04, 7d
+    1. Login com GitHub + JWT             :e1, after e0, 7d
+
+    section MVP
+    2. Quadros, colunas e permissões      :e2, after e1, 7d
+    3. Cards + drag and drop              :e3, after e2, 14d
+    MVP no ar                             :milestone, m1, after e3, 0d
+
+    section Colaboração
+    4. Tempo real (WebSocket)             :e4, after e3, 7d
+    5. Membros e convites                 :e5, after e4, 7d
+    6. Detalhe do card                    :e6, after e5, 7d
+    7. Anexos                             :e7, after e6, 7d
+
+    section Vitrine
+    8. Notificações e polimento           :e8, after e7, 7d
+    9. Testes E2E, README e deploy final  :e9, after e8, 14d
+    Portfólio pronto                      :milestone, m2, after e9, 0d

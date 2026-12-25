@@ -1,0 +1,8 @@
+flowchart TD
+    U1[Usuário escolhe arquivo] --> U2["Angular pede URL de upload<br/>POST /cards/{id}/attachments/upload-url"]
+    U2 --> U3{Tipo e tamanho permitidos?<br/>até 10 MB}
+    U3 -- Não --> U4[400 Bad Request]
+    U3 -- Sim --> U5[Backend gera URL<br/>pré-assinada do MinIO]
+    U5 --> U6[Angular envia o arquivo<br/>direto para o MinIO]
+    U6 --> U7["Angular confirma<br/>POST /attachments/confirm"]
+    U7 --> U8[Salva metadados no banco<br/>+ evento ATTACHMENT_ADDED]

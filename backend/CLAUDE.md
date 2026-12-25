@@ -104,5 +104,9 @@ Cada funcionalidade tem as próprias camadas: `XController`, `XService`, `XRepos
 > Atualize esta seção ao concluir cada etapa do roadmap.
 
 - [x] Etapa 0 (backend): projeto gerado, `compose.yaml`, migration V1 aplicada, `SecurityConfig` liberando o health check, `HealthController`
-- [ ] Etapa 0 (restante): frontend Angular com proxy, CI no GitHub Actions, deploy
+- [ ] Etapa 0 (restante): `environment.ts` do frontend, CI no GitHub Actions, deploy
 - [ ] Etapa 1: login com GitHub + JWT
+
+## Quando perguntar
+
+Termine o que foi pedido sem pedir confirmação a cada passo; efeitos colaterais pequenos vão no resumo final. Pergunte antes só se houver um risco que o desenvolvedor talvez não conheça (perder dados ou arquivos, mexer fora do pedido) ou uma escolha que mude o resultado. Commit e push continuam só quando pedidos.
